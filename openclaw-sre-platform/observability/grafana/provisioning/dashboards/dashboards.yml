@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: OpenClaw
+    orgId: 1
+    folder: OpenClaw SRE
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /var/lib/grafana/dashboards

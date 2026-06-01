@@ -1,0 +1,52 @@
+groups:
+  - name: openclaw-sre-alerts
+    rules:
+      - alert: ServiceDown
+        expr: up{job="openclaw-sre-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: OpenClaw API is down
+          runbook: runbooks/service-down.md
+
+      - alert: HighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.05
+        for: 3m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: API 5xx error rate is above 5%
+          runbook: runbooks/high-error-rate.md
+
+      - alert: HighLatencyP95
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.3
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: API p95 latency is above 300ms
+          runbook: runbooks/high-latency.md
+
+      - alert: ExternalDependencyDegraded
+        expr: sum(rate(external_dependency_errors_total[5m])) > 0.1
+        for: 3m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: External dependency errors detected
+          runbook: runbooks/external-dependency-degraded.md
+
+      - alert: ErrorBudgetBurnFast
+        expr: sum(rate(http_requests_total{status=~"5.."}[1h])) / sum(rate(http_requests_total[1h])) > 0.02
+        for: 10m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: Error budget burn rate is too high
+          runbook: runbooks/error-budget-burn.md

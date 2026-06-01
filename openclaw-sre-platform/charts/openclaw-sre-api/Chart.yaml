@@ -1,0 +1,6 @@
+apiVersion: v2
+name: openclaw-sre-api
+description: Production-style SRE demo API with metrics, probes, autoscaling, and blast-radius controls
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

@@ -1,0 +1,23 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: openclaw-sre
+  name: openclaw-sre-readonly
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "endpoints", "events"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: openclaw-sre-readonly-binding
+  namespace: openclaw-sre
+subjects:
+  - kind: ServiceAccount
+    name: openclaw-sre-api
+    namespace: openclaw-sre
+roleRef:
+  kind: Role
+  name: openclaw-sre-readonly
+  apiGroup: rbac.authorization.k8s.io

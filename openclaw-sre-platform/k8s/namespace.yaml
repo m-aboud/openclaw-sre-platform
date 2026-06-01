@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: openclaw-sre
+  labels:
+    owner: platform
+    environment: production
